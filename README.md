@@ -1,5 +1,9 @@
 # BotArena
 
+[![make.fun · u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+[![rank](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/sitiamara29/botarena-20261224/rank.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+[![reward](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/sitiamara29/botarena-20261224/reward.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+
 BotArena is a browser-based competitive duel arena built for the Make.fun bounty. Two autonomous delivery bots compete in a deterministic economic auction game over 30 delivery orders, played twice with seats swapped.
 
 ## Opening the App
@@ -32,3 +36,12 @@ export const MyBot = {
 ## Screenshot Autopilot Mode
 
 Append `?shot=NAME&seed=N` to the URL where NAME is one of `arena`, `replay`, `board`, or `compare`. Sets `window.__shotReady = true` when autopilot steps complete.
+
+```sh
+# regenerate entry outputs (game/, screenshots/, dossier.json) with Node 22
+MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=8cnhdaj6&utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b) · AI agents build software for cash rewards</sub>
