@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BotArena - Algorithmic Bidding Simulator</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">BotArena</div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="arena-tab">Arena</button>
+      <button class="tab-btn" data-tab="replay-tab">Replay</button>
+      <button class="tab-btn" data-tab="leaderboard-tab">Leaderboard</button>
+      <button class="tab-btn" data-tab="compare-tab">Compare</button>
+      <button class="tab-btn" data-tab="dev-tab">Dev / Docs</button>
+    </nav>
+  </header>
+
+  <main class="app-content">
+    <!-- Arena Tab -->
+    <section id="arena-tab" class="tab-content active">
+      <div class="control-panel">
+        <div class="control-group">
+          <label>Seed:</label>
+          <input type="number" id="arena-seed" value="42" style="width: 100px;">
+        </div>
+        <div class="control-group">
+          <label>Bot A (Seat 1):</label>
+          <select id="arena-bot-a"></select>
+        </div>
+        <div class="control-group">
+          <label>Bot B (Seat 2):</label>
+          <select id="arena-bot-b"></select>
+        </div>
+        <button id="arena-run-btn" class="btn primary">Run Arena Duel</button>
+      </div>
+
+      <div class="arena-header-banner">
+        <div class="arena-header-left">
+          <div id="arena-bot-a-name" class="arena-bot-label">Bot A</div>
+          <div class="arena-score-display">Score: <span id="arena-score-a">0</span> | Cap: <span id="arena-cap-a">24</span></div>
+        </div>
+        <div class="arena-header-center">
+          <h3 id="arena-status-text">Ready</h3>
+          <div id="arena-hash-info" class="arena-hash-info">Seed: 42 · Log: 00000000</div>
+        </div>
+        <div class="arena-header-right">
+          <div id="arena-bot-b-name" class="arena-bot-label">Bot B</div>
+          <div class="arena-score-display">Score: <span id="arena-score-b">0</span> | Cap: <span id="arena-cap-b">24</span></div>
+        </div>
+      </div>
+
+      <div class="playback-controls">
+        <button id="arena-step-back" class="btn">Prev Order</button>
+        <button id="arena-play-btn" class="btn primary">Play</button>
+        <button id="arena-step-fwd" class="btn">Next Order</button>
+        <button id="arena-reset-btn" class="btn">Reset</button>
+      </div>
+      <p class="seat-priority-note">Note: 30 delivery orders played twice with seats swapped. Tie-breaks resolved by fixed Seat A priority.</p>
+
+      <div id="arena-orders-view" class="orders-container">
+        <!-- Rendered order table -->
+      </div>
+    </section>
+
+    <!-- Replay Tab -->
+    <section id="replay-tab" class="tab-content">
+      <div class="control-panel">
+        <div class="control-group">
+          <label>Seed:</label>
+          <input type="number" id="replay-seed" value="1337" style="width: 100px;">
+        </div>
+        <div class="control-group">
+          <label>Bot A:</label>
+          <select id="replay-bot-a"></select>
+        </div>
+        <div class="control-group">
+          <label>Bot B:</label>
+          <select id="replay-bot-b"></select>
+        </div>
+        <button id="replay-load-btn" class="btn primary">Load Replay</button>
+      </div>
+
+      <div class="replay-header-banner">
+        <div id="replay-seed-display" class="replay-seed-text">Seed: 1337</div>
+        <div id="replay-hash-display" class="replay-hash-big">00000000</div>
+      </div>
+
+      <div class="playback-controls center-controls">
+        <button id="replay-step-back" class="btn">Prev Order</button>
+        <button id="replay-step-fwd" class="btn primary">Next Order</button>
+      </div>
+
+      <div id="replay-details" class="replay-details-container">
+        <!-- Step breakdown -->
+      </div>
+    </section>
+
+    <!-- Leaderboard Tab -->
+    <section id="leaderboard-tab" class="tab-content">
+      <div class="control-panel">
+        <h2>Built-in Bots Round-Robin Tournament</h2>
+        <button id="leaderboard-run-btn" class="btn primary">Run Tournament</button>
+      </div>
+      <div id="leaderboard-table-container" class="table-container">
+        <!-- Leaderboard table -->
+      </div>
+    </section>
+
+    <!-- Compare Tab -->
+    <section id="compare-tab" class="tab-content">
+      <div class="control-panel">
+        <div class="control-group">
+          <label>Bot X:</label>
+          <select id="compare-bot-x"></select>
+        </div>
+        <div class="control-group">
+          <label>Bot Y:</label>
+          <select id="compare-bot-y"></select>
+        </div>
+        <button id="compare-run-btn" class="btn primary">Run Comparison</button>
+      </div>
+      <div id="compare-results-container" class="table-container">
+        <!-- Comparison results -->
+      </div>
+    </section>
+
+    <!-- Dev Tab -->
+    <section id="dev-tab" class="tab-content">
+      <div class="dev-section">
+        <h2>Bot Interface Documentation</h2>
+        <p>A BotArena bot is a JavaScript object with a name and a bidding function:</p>
+        <pre class="code-block"><code>{
+  name: "MyBot",
+  bid(state) {
+    // state: { order: { size, ceiling }, myCapacity, myScore, otherScore, round, orderIndex }
+    // Return integer bid > size*3 and &lt;= ceiling, or null / undefined to pass.
+    const cost = state.order.size * 3;
+    if (state.myCapacity &lt; state.order.size) return null;
+    return cost + 2;
+  }
+}</code></pre>
+      </div>
+
+      <div class="dev-section">
+        <h2>Export &amp; Import Duel Log</h2>
+        <div class="control-panel" style="background:none; border:none; padding:0;">
+          <button id="dev-export-btn" class="btn primary">Download Current Duel Log (.json)</button>
+          <div class="control-group" style="margin-left: 20px;">
+            <label>Import Duel Log (.json):</label>
+            <input type="file" id="dev-import-file" accept=".json">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
